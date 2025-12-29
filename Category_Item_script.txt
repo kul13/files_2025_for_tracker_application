@@ -1,0 +1,207 @@
+-- =========================
+-- INSERT CATEGORIES
+-- =========================
+
+-- Make sure no duplicates
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Meals')
+    INSERT INTO Categories (Name) VALUES ('Meals');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Drinks')
+    INSERT INTO Categories (Name) VALUES ('Drinks');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Groceries')
+    INSERT INTO Categories (Name) VALUES ('Groceries');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Transport')
+    INSERT INTO Categories (Name) VALUES ('Transport');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Housing')
+    INSERT INTO Categories (Name) VALUES ('Housing');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Personal Care')
+    INSERT INTO Categories (Name) VALUES ('Personal Care');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Entertainment')
+    INSERT INTO Categories (Name) VALUES ('Entertainment');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Education')
+    INSERT INTO Categories (Name) VALUES ('Education');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Financial / Insurance')
+    INSERT INTO Categories (Name) VALUES ('Financial / Insurance');
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Miscellaneous')
+    INSERT INTO Categories (Name) VALUES ('Miscellaneous');
+
+-- =========================
+-- INSERT ITEMS
+-- =========================
+
+-- Meals
+DECLARE @MealsId INT = (SELECT Id FROM Categories WHERE Name = 'Meals');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Breakfast' AND CategoryId = @MealsId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Breakfast', @MealsId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Lunch' AND CategoryId = @MealsId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Lunch', @MealsId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Dinner' AND CategoryId = @MealsId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Dinner', @MealsId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Snacks' AND CategoryId = @MealsId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Snacks', @MealsId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Brunch' AND CategoryId = @MealsId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Brunch', @MealsId);
+
+-- Drinks
+DECLARE @DrinksId INT = (SELECT Id FROM Categories WHERE Name = 'Drinks');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Coffee' AND CategoryId = @DrinksId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Coffee', @DrinksId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Tea' AND CategoryId = @DrinksId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Tea', @DrinksId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Juice' AND CategoryId = @DrinksId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Juice', @DrinksId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Soft Drinks' AND CategoryId = @DrinksId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Soft Drinks', @DrinksId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Alcohol' AND CategoryId = @DrinksId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Alcohol', @DrinksId);
+
+-- Groceries
+DECLARE @GroceriesId INT = (SELECT Id FROM Categories WHERE Name = 'Groceries');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Vegetables' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Vegetables', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Fruits' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Fruits', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Dairy' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Dairy', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Meat' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Meat', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Bread' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Bread', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Rice' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Rice', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Spices' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Spices', @GroceriesId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Snacks' AND CategoryId = @GroceriesId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Snacks', @GroceriesId);
+
+-- Transport
+DECLARE @TransportId INT = (SELECT Id FROM Categories WHERE Name = 'Transport');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Bus' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Bus', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Taxi' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Taxi', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Auto' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Auto', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Metro' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Metro', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Train' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Train', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Petrol' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Petrol', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Diesel' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Diesel', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'EV Charging' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('EV Charging', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Car Service' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Car Service', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Tyres' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Tyres', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Repairs' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Repairs', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Flight' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Flight', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Hotel' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Hotel', @TransportId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Taxi while traveling' AND CategoryId = @TransportId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Taxi while traveling', @TransportId);
+
+-- =========================
+-- INSERT REMAINING CATEGORIES
+-- =========================
+
+-- Housing
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Housing')
+    INSERT INTO Categories (Name) VALUES ('Housing');
+
+-- Personal Care
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Personal Care')
+    INSERT INTO Categories (Name) VALUES ('Personal Care');
+
+-- Entertainment
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Entertainment')
+    INSERT INTO Categories (Name) VALUES ('Entertainment');
+
+-- Education
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Education')
+    INSERT INTO Categories (Name) VALUES ('Education');
+
+-- Financial / Insurance
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Financial / Insurance')
+    INSERT INTO Categories (Name) VALUES ('Financial / Insurance');
+
+-- Miscellaneous
+IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name = 'Miscellaneous')
+    INSERT INTO Categories (Name) VALUES ('Miscellaneous');
+
+-- =========================
+-- INSERT ITEMS FOR REMAINING CATEGORIES
+-- =========================
+
+-- Housing
+DECLARE @HousingId INT = (SELECT Id FROM Categories WHERE Name = 'Housing');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Rent' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Rent', @HousingId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Electricity' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Electricity', @HousingId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Water' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Water', @HousingId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Gas' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Gas', @HousingId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Internet' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Internet', @HousingId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Maintenance' AND CategoryId = @HousingId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Maintenance', @HousingId);
+
+-- Personal Care
+DECLARE @PersonalCareId INT = (SELECT Id FROM Categories WHERE Name = 'Personal Care');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Toiletries' AND CategoryId = @PersonalCareId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Toiletries', @PersonalCareId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Hair Care' AND CategoryId = @PersonalCareId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Hair Care', @PersonalCareId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Skin Care' AND CategoryId = @PersonalCareId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Skin Care', @PersonalCareId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Health & Medicine' AND CategoryId = @PersonalCareId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Health & Medicine', @PersonalCareId);
+
+-- Entertainment
+DECLARE @EntertainmentId INT = (SELECT Id FROM Categories WHERE Name = 'Entertainment');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Movies' AND CategoryId = @EntertainmentId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Movies', @EntertainmentId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Concerts' AND CategoryId = @EntertainmentId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Concerts', @EntertainmentId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Games' AND CategoryId = @EntertainmentId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Games', @EntertainmentId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Streaming Services' AND CategoryId = @EntertainmentId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Streaming Services', @EntertainmentId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Subscriptions' AND CategoryId = @EntertainmentId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Subscriptions', @EntertainmentId);
+
+-- Education
+DECLARE @EducationId INT = (SELECT Id FROM Categories WHERE Name = 'Education');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Books' AND CategoryId = @EducationId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Books', @EducationId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Courses' AND CategoryId = @EducationId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Courses', @EducationId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Tuition' AND CategoryId = @EducationId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Tuition', @EducationId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Stationery' AND CategoryId = @EducationId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Stationery', @EducationId);
+
+-- Financial / Insurance
+DECLARE @FinancialId INT = (SELECT Id FROM Categories WHERE Name = 'Financial / Insurance');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Insurance' AND CategoryId = @FinancialId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Insurance', @FinancialId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Investments' AND CategoryId = @FinancialId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Investments', @FinancialId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Savings' AND CategoryId = @FinancialId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Savings', @FinancialId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Loans' AND CategoryId = @FinancialId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Loans', @FinancialId);
+
+-- Miscellaneous
+DECLARE @MiscId INT = (SELECT Id FROM Categories WHERE Name = 'Miscellaneous');
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Gifts' AND CategoryId = @MiscId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Gifts', @MiscId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Charity' AND CategoryId = @MiscId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Charity', @MiscId);
+IF NOT EXISTS (SELECT 1 FROM Items WHERE Name = 'Other' AND CategoryId = @MiscId)
+    INSERT INTO Items (Name, CategoryId) VALUES ('Other', @MiscId);
